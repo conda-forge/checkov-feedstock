@@ -2,15 +2,15 @@ schema_version: 1
 
 context:
   name: checkov
-  version: "3.4.10"
+  version: "3.4.11"
 
 package:
   name: ${{ name|lower }}
   version: ${{ version }}
 
 source:
-  url: https://files.pythonhosted.org/packages/00/4b/b39218bf1fafb6bfca1e63a7b43a909510d21be700f9a40df3d586c016aa/checkov-${{ version }}.tar.gz
-  sha256: 5626d5115d91b23a5de2ad898efb13c64d00d8fb81176697ab3c64c89e16635a
+  url: https://files.pythonhosted.org/packages/cb/93/919055143c942c39df2f14e50aa4127d2be109052b0eed0d80404af1fcbb/checkov-${{ version }}.tar.gz
+  sha256: c0ffd36a53b3c9fa9e75db5d6a6ee0d7b0c23be2a1ea2cb10ea07f71732930e1
 
 build:
   skip: (match(python, "<3.11") and osx and x86_64)
@@ -34,7 +34,7 @@ requirements:
     - typing_extensions <5.0.0,>=4.5.0
     - python
     - bc-python-hcl2 ==0.4.5
-    - bc-detect-secrets ==1.5.54
+    - bc-detect-secrets ==1.5.55
     - ecdsa <1.0.0,>=0.19.0
     - bc-jsonpath-ng ==1.6.1
     - pycep-parser ==0.5.1
