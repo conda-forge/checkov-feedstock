@@ -2,29 +2,24 @@ schema_version: 1
 
 context:
   name: checkov
-  version: "3.4.11"
+  version: "3.4.12"
 
 package:
   name: ${{ name|lower }}
   version: ${{ version }}
 
 source:
-  url: https://files.pythonhosted.org/packages/cb/93/919055143c942c39df2f14e50aa4127d2be109052b0eed0d80404af1fcbb/checkov-${{ version }}.tar.gz
-  sha256: c0ffd36a53b3c9fa9e75db5d6a6ee0d7b0c23be2a1ea2cb10ea07f71732930e1
+  url: https://files.pythonhosted.org/packages/81/dd/fb68b3e7ffad4839724a64a068270aec8ccf79caf75900d0ad57c9de451d/checkov-${{ version }}.tar.gz
+  sha256: 7b1b18ff2acbbee19728477ddd14d051fdc617f27e4200cfc2e526f0264ceb70
 
 build:
-  skip: (match(python, "<3.11") and osx and x86_64)
+  noarch: python
   script: ${{ PYTHON }} -m pip install . -vv
   number: 0
 
 requirements:
-  build:
-    - if: build_platform != target_platform
-      then:
-        - python
-        - cross-python_${{ target_platform }}
   host:
-    - python
+    - python ${{ python_min }}.*
     - pyyaml
     - pip
     - setuptools
@@ -32,7 +27,7 @@ requirements:
     - urllib3 >=1.26.20
     - platformdirs >=4.0.0,<5.0.0
     - typing_extensions <5.0.0,>=4.5.0
-    - python
+    - python >=${{ python_min }}
     - bc-python-hcl2 ==0.4.5
     - bc-detect-secrets ==1.5.55
     - ecdsa <1.0.0,>=0.19.0
@@ -67,10 +62,6 @@ requirements:
     - jsonschema <5.0.0,>=4.17.0
     - prettytable <4.0.0,>=3.6.0
     - charset-normalizer <4.0.0,>=3.1.0
-    - if: match(python, "<3.11") and unix and x86_64
-      then:
-        - pyston_lite_autoload ==2.3.5
-        - pyston_lite ==2.3.5
     - requests <3.0.0,>=2.28.0
     - yarl >=1.9.1,<2.0.0
     - spdx-tools <0.9.0,>=0.8.0
@@ -82,6 +73,10 @@ tests:
   - python:
       imports:
         - checkov
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
 
 about:
   summary: Infrastructure as code static analysis
