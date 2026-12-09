@@ -90,6 +90,7 @@ about:
   homepage: https://github.com/bridgecrewio/checkov
 
 extra:
+  feedstock-name: checkov
   recipe-maintainers:
     - borchero
     - nick-harmening
