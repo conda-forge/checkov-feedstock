@@ -2,15 +2,15 @@ schema_version: 1
 
 context:
   name: checkov
-  version: "3.4.15"
+  version: "3.4.16"
 
 package:
   name: ${{ name|lower }}
   version: ${{ version }}
 
 source:
-  url: https://files.pythonhosted.org/packages/e2/32/ef5b167631e6fdc8b75d8ea39fc9fa9a495f39b5fdb314d445c3eb623826/checkov-${{ version }}.tar.gz
-  sha256: 52e57271fd8a8e3920e46d20c51e83a9a4adeda57387c1a7d55bcac15da3455e
+  url: https://files.pythonhosted.org/packages/45/b6/78a0f6685befdfa5935df90c1a17461fb2fd3486ca69b5db479b7a8e5229/checkov-${{ version }}.tar.gz
+  sha256: 717f67a586af882c47f87547d52fa009c2c1a414b8e2fbe19327a7aff9bf5ff9
 
 build:
   noarch: python
